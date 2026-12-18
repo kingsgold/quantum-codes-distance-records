@@ -46,6 +46,8 @@ if [[ "$MODE" == "sample" ]]; then
     "Code_n075_k039_d08"
     "Code_n089_k047_d09"
     "Code_n099_k051_d10"
+    "Code_n251_k192_d10"
+    "Code_n253_k194_d10"
     "Code_n082_k031_d11"
     "Code_n074_k020_d12"
     "Code_n109_k050_d12"
@@ -76,7 +78,7 @@ if [[ "$MODE" == "sample" ]]; then
   "${RUN_ONE_CORE[@]}" lake env lean CheckSample.lean.tmp > CheckAxioms.out.tmp
   EXPECTED_THMS=$((6 + 2 * ${#SAMPLE_MODS[@]}))
 else
-  echo "=== Sequential single-core lake build (Core + all 63 Code_* modules) ==="
+  echo "=== Sequential single-core lake build (Core + all 100 Code_* modules) ==="
   "${RUN_ONE_CORE[@]}" lake build QldpcCert.Core
   MOD_COUNT=0
   for f in QldpcCert/Code_*.lean; do
@@ -88,7 +90,7 @@ else
 
   echo "=== Axiom check (CheckAxioms.lean) ==="
   "${RUN_ONE_CORE[@]}" lake env lean CheckAxioms.lean > CheckAxioms.out.tmp
-  EXPECTED_THMS=132
+  EXPECTED_THMS=206
 fi
 
 python3 - <<'PY' CheckAxioms.out.tmp "$EXPECTED_THMS"
@@ -121,5 +123,5 @@ if [[ "$MODE" == "sample" ]]; then
   echo "LEAN_SAMPLE_PASS modules=$((1 + ${#SAMPLE_MODS[@]})) code_modules=${#SAMPLE_MODS[@]} theorems=$EXPECTED_THMS"
 else
   "${RUN_ONE_CORE[@]}" lake env leanchecker -v QldpcCert
-  echo "LEAN_ALL_PASS modules=$((MOD_COUNT + 1)) code_modules=$MOD_COUNT theorems=132"
+  echo "LEAN_ALL_PASS modules=$((MOD_COUNT + 1)) code_modules=$MOD_COUNT theorems=206"
 fi

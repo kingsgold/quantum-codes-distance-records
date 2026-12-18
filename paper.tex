@@ -6,7 +6,7 @@
 
 \newtheorem{theorem}{Theorem}
 
-\title{164 New Pure Binary Quantum Stabilizer Code Distance Records ($d = 8\dots 12$) via Hybrid Affine Subset-Exact Expurgation}
+\title{201 New Pure Binary Quantum Stabilizer Code Distance Records ($d = 8\dots 12$) via Hybrid Affine Subset-Exact Expurgation}
 \author{Zining Li\\\small Independent Researcher}
 \date{December 2026}
 
@@ -14,17 +14,17 @@
 \maketitle
 
 \begin{abstract}
-We present $164$ unique, nondominated pure binary quantum stabilizer codes $[[n, k, d]]_2$ with lengths $74 \le n \le 254$ and distances $d \in \{8, 9, 10, 11, 12\}$ constructed by hybrid affine subset-exact $\mathbb{F}_2$ expurgation. Against the combined closure of Grassl's \texttt{codetables.de} (May 2024 / November 2026 snapshot) and Girard's November 2026 ABC-closed database (\texttt{arXiv:2611.08744})---together with Marchesi (\texttt{hexagon:2612.01298v1}, $d \in \{5,6,7\}$)---these $164$ explicit codes strictly raise $243$ $(n, k)$ table cells ($+997$ cells over \texttt{codetables.de} alone). In particular, the $42$ codes at $d = 8$ and $61$ codes at $d = 9$ completely exhaust all remaining predicted gains for $n \le 255$ in Girard's tables, while $30$ codes at $d = 10$, $25$ at $d = 11$, and $6$ at $d = 12$ ($[[74,20,12]]$, $[[81,26,12]]$, $[[82,27,12]]$, $[[95,38,12]]$, $[[107,48,12]]$, and $[[109,50,12]]$) close $20/57$, $14/75$, and $5/122$ open $n \le 255$ gaps, respectively. Every code is certified by at least two independent exact pure-distance meet-in-the-middle solvers (including $58$ runs of Girard's unmodified external certifier) together with an explicit weight-$d$ logical Pauli witness establishing $d_{\min} = d$. Furthermore, $63$ representative modules ($132$ theorems, including all $6/6$ codes at $d = 12$) are formally checked in standalone Lean~4.36.0 (\texttt{0 sorry}, \texttt{0 native\_decide}, standard axioms only), and $29$ flagship encoders are synthesized via $\mathbb{F}_2$ straight-line programs with $65.18\%\text{--}69.22\%$ XOR-gate reduction. All stabilizer matrices, witnesses, Lean~4 proofs, and verification scripts are hosted at \url{https://github.com/kingsgold/quantum-codes-distance-records}.
+We present $201$ unique, nondominated pure binary quantum stabilizer codes $[[n, k, d]]_2$ with lengths $74 \le n \le 254$ and distances $d \in \{8, 9, 10, 11, 12\}$ constructed by hybrid affine subset-exact $\mathbb{F}_2$ expurgation. Against the combined closure of Grassl's \texttt{codetables.de} (May 2024 / November 2026 snapshot) and Girard's November 2026 ABC-closed database (\texttt{arXiv:2611.08744})---together with Marchesi (\texttt{hexagon:2612.01298v1}, $d \in \{5,6,7\}$)---these $201$ explicit codes strictly raise $312$ $(n, k)$ table cells ($+1{,}257$ cells over \texttt{codetables.de} alone). In particular, the $42$ codes at $d = 8$, $61$ codes at $d = 9$, and $67$ codes at $d = 10$ ($99 \le n \le 253$, including $37$ new $n \in [200, 253]$ records) completely exhaust $100\%$ of all remaining predicted gains for $n \le 255$ in Girard's tables ($57/57$ closed at $d = 10$), while $25$ codes at $d = 11$ and $6$ at $d = 12$ ($[[74,20,12]]$, $[[81,26,12]]$, $[[82,27,12]]$, $[[95,38,12]]$, $[[107,48,12]]$, and $[[109,50,12]]$) close $14/75$ and $5/122$ open $n \le 255$ gaps, respectively. Every code is certified by at least two independent exact pure-distance meet-in-the-middle solvers (including $58$ runs of Girard's unmodified external certifier) together with an explicit weight-$d$ logical Pauli witness establishing $d_{\min} = d$. Furthermore, $100$ representative modules ($206$ theorems, including all $6/6$ codes at $d = 12$ and all $37/37$ new $d = 10$ records) are formally checked in standalone Lean~4.36.0 (\texttt{0 sorry}, \texttt{0 native\_decide}, standard axioms only), and $36$ flagship encoders are synthesized via $\mathbb{F}_2$ straight-line programs with $65.18\%\text{--}69.22\%$ XOR-gate reduction. All stabilizer matrices, witnesses, Lean~4 proofs, and verification scripts are hosted at \url{https://github.com/kingsgold/quantum-codes-distance-records}.
 \end{abstract}
 
 \section{Introduction and Summary of Table Improvements}
 Let $[[n, k, d]]_2$ denote a binary quantum stabilizer code encoding $k$ logical qubits into $n$ physical qubits with minimum Pauli distance $d$ \cite{gottesman1997,calderbank1998}. Grassl's \texttt{codetables.de} \cite{codetables} compiles the best known lower and upper bounds on $d$ across $1 \le n \le 256$. Recently, Girard \cite{girard2026} introduced $192$ pure stabilizer codes via random-subspace expurgation, raising $1{,}873$ table cells under the standard propagation rules (A: lengthening $[[n+1, k, d]]$, B: expurgating $[[n, k-1, d]]$, C: puncturing $[[n-1, k+1, d-1]]$) and identifying remaining predicted open gains for $n \le 255$.
 
-Starting from random-stabilizer expurgation, we combine exact affine linear systems on subsets of size $d - f$ ($f \in \{0, 16, 32\}$) with nullspace hill-climbing and GPU-accelerated meet-in-the-middle (MITM) distance certification. Across eight experimental rounds, this yields $164$ pairwise nondominated pure stabilizer codes spanning $d \in \{8, 9, 10, 11, 12\}$ with zero conflicts against Girard's $1{,}873$-row table. Table~\ref{tab:summary} summarizes the distribution by distance, maximum dimension improvements, and remaining open $n \le 255$ gaps relative to Girard's predicted frontier.
+Starting from random-stabilizer expurgation, we combine exact affine linear systems on subsets of size $d - f$ ($f \in \{0, 16, 32\}$) with nullspace hill-climbing and GPU-accelerated meet-in-the-middle (MITM) distance certification. Across nine experimental rounds ($r02\text{--}r09$), this yields $201$ pairwise nondominated pure stabilizer codes spanning $d \in \{8, 9, 10, 11, 12\}$ with zero conflicts against Girard's $1{,}873$-row table, completely exhausting $d \in \{8, 9, 10\}$ for all $n \le 255$. Table~\ref{tab:summary} summarizes the distribution by distance, maximum dimension improvements, and remaining open $n \le 255$ gaps relative to Girard's predicted frontier.
 
 \begin{table}[h]
 \centering
-\caption{Summary of the $164$ nondominated pure stabilizer records ($74 \le n \le 254$, $d \in \{8..12\}$).}
+\caption{Summary of the $201$ nondominated pure stabilizer records ($74 \le n \le 254$, $d \in \{8..12\}$).}
 \label{tab:summary}
 \begin{tabular}{@{}rrrrrr@{}}
 \toprule
@@ -32,19 +32,19 @@ $d$ & Records & $n$ range & Max $+k$ (Girard) & Max $+k$ (\texttt{codetables}) &
 \midrule
 8  & 42 & $75\text{--}253$  & $+3$ & $+5$ & $0$ ($100\%$ exhausted) \\
 9  & 61 & $89\text{--}254$  & $+2$ & $+9$ & $0$ ($100\%$ exhausted) \\
-10 & 30 & $99\text{--}240$  & $+4$ & $+9$ & $37$ ($20/57$ closed) \\
+10 & 67 & $99\text{--}253$  & $+4$ & $+9$ & $0$ ($100\%$ exhausted; $57/57$ closed) \\
 11 & 25 & $82\text{--}147$  & $+4$ & $+4$ & $61$ ($14/75$ closed) \\
 12 &  6 & $74\text{--}109$  & $+2$ & $+5$ & $117$ ($5/122$ closed) \\
 \midrule
-Total & 164 & $74\text{--}254$ & $+243$ cells & $+997$ cells & $215$ \\
+Total & 201 & $74\text{--}254$ & $+312$ cells & $+1{,}257$ cells & $178$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \section{Hybrid Affine Subset-Exact Expurgation}
-Given a target $(n, k, d)$ with $r = n - k$ stabilizer rows, plain local search stalls before eliminating all low-weight logical operators. Instead, when an intermediate code still admits a set $S$ of low-weight anticommuting or unkilled candidate vectors, we sample subsets of size $d - f$, solve the linear constraint $A_S u = \mathbf{1}$ over $\mathbb{F}_2$, perform greedy hill-climbing inside the $f$-dimensional affine nullspace $u_0 + \operatorname{span}(B)$, and relax to full-space refinement. Combined with blocked-Bloom GPU MITM kernels (\texttt{T4}, $1.75\text{--}1.88 \times 10^9$ probes/s), this achieved $39/39$ ($100\%$) first-trial discovery success across rounds $r06\text{--}r08$.
+Given a target $(n, k, d)$ with $r = n - k$ stabilizer rows, plain local search stalls before eliminating all low-weight logical operators. Instead, when an intermediate code still admits a set $S$ of low-weight anticommuting or unkilled candidate vectors, we sample subsets of size $d - f$, solve the linear constraint $A_S u = \mathbf{1}$ over $\mathbb{F}_2$, perform greedy hill-climbing inside the $f$-dimensional affine nullspace $u_0 + \operatorname{span}(B)$, and relax to full-space refinement. Combined with blocked-Bloom GPU MITM kernels (\texttt{T4}, $1.75\text{--}1.88 \times 10^9$ probes/s), this achieved $39/39$ ($100\%$) first-trial discovery success across rounds $r06\text{--}r08$ and closed all $37$ remaining open $d = 10$ gaps ($n \in [200, 253]$) in round $r09$.
 
-Table~\ref{tab:d12} lists all six distance-$12$ records, together with representative high-gain codes at $d \in \{8, 9, 10, 11\}$. Full parity-check matrices and explicit weight-$d$ logical witnesses for all $164$ codes are archived in \texttt{codes/} and \texttt{certificates/catalog.json}.
+Table~\ref{tab:d12} lists all six distance-$12$ records, together with representative high-gain codes at $d \in \{8, 9, 10, 11\}$. Full parity-check matrices and explicit weight-$d$ logical witnesses for all $201$ codes are archived in \texttt{codes/} and \texttt{certificates/catalog.json}.
 
 \begin{table}[h]
 \centering
@@ -64,7 +64,8 @@ $[[109, 50, 12]]$  & $11\text{--}20$ & $11$ & $+1$ & $+5$ & \texttt{Code\_n109\_
 $[[253, 207, 8]]$  & $7\text{--}12$  & $7$  & $+3$ & $+5$ & \texttt{Code\_n253\_k207\_d08} \\
 $[[144, 97, 9]]$   & $8\text{--}14$  & $8$  & $+1$ & $+1$ & \texttt{Code\_n144\_k097\_d09} \\
 $[[216, 159, 10]]$ & $8\text{--}16$  & $8$  & $+3$ & $+9$ & \texttt{Code\_n216\_k159\_d10} \\
-$[[240, 182, 10]]$ & $8\text{--}16$  & $8$  & $+3$ & $+9$ & \texttt{Code\_n240\_k182\_d10} \\
+$[[236, 178, 10]]$ & $8\text{--}16$  & $9$  & $+4$ & $+9$ & \texttt{Code\_n236\_k178\_d10} \\
+$[[253, 194, 10]]$ & $8\text{--}16$  & $9$  & $+1$ & $+8$ & \texttt{Code\_n253\_k194\_d10} \\
 $[[117, 62, 11]]$  & $10\text{--}18$ & $10$ & $+4$ & $+4$ & \texttt{Code\_n117\_k062\_d11} \\
 \bottomrule
 \end{tabular}
@@ -73,15 +74,15 @@ $[[117, 62, 11]]$  & $10\text{--}18$ & $10$ & $+4$ & $+4$ & \texttt{Code\_n117\_
 \section{Independent Certification and Lean~4.36.0 Formalization}
 Every code passes three complementary verification layers:
 \begin{enumerate}
-\item \textbf{Algebraic and witness cold check (\texttt{verify\_all.py}):} Pure-Python stdlib verification of symplectic commutativity, $\operatorname{rank}_{\mathbb{F}_2}(H) = n - k$, pairwise non-dominance across all $164$ codes, negative controls (including drop-$1$ rank/distance checks and corrupted witnesses), and explicit weight-$d$ logical witnesses $W \in C(S) \setminus S$ proving $d_{\min} \le d$.
-\item \textbf{Dual zero-shared-code pure-distance MITM solvers:} All $164/164$ codes pass $\ge 2$ independent exact distance engines ($106$ dual-engine, $54$ triple-engine, $4$ quadruple-engine), including $58$ passes of Girard's unmodified external \texttt{certify\_distance.py} and drop-$1$ negative controls across $D \in \{8, 9, 10, 11, 12\}$.
-\item \textbf{Standalone Lean~4.36.0 certificates (\texttt{lean/QldpcCert/}):} Zero-Mathlib development containing \texttt{Core.lean} ($6$ structural theorems) and $63$ \texttt{Code\_*} modules ($d = 8: 5$, $d = 9: 15$, $d = 10: 18$, $d = 11: 19$, $d = 12: 6$), totaling $132$ kernel-checked theorems with \texttt{0 sorry}, \texttt{0 native\_decide}, and only standard axioms \texttt{[propext, Classical.choice, Quot.sound]}. For each module, Lean~4 kernel-checks stabilizer validity, full rank $r = n - k$ via RREF witness matrices, an explicit weight-$d$ logical operator $W$ with anticommuting dual $M$, and \texttt{beats\_prior}; the exhaustive MITM lower bound $d_{\min} \ge d$ remains certified by the dual compiled solvers.
+\item \textbf{Algebraic and witness cold check (\texttt{verify\_all.py}):} Pure-Python stdlib verification of symplectic commutativity, $\operatorname{rank}_{\mathbb{F}_2}(H) = n - k$, pairwise non-dominance across all $201$ codes, negative controls (including drop-$1$ rank/distance checks and corrupted witnesses), and explicit weight-$d$ logical witnesses $W \in C(S) \setminus S$ proving $d_{\min} \le d$.
+\item \textbf{Dual zero-shared-code pure-distance MITM solvers:} All $201/201$ codes pass $\ge 2$ independent exact distance engines ($143$ dual-engine, $54$ triple-engine, $4$ quadruple-engine), including $58$ passes of Girard's unmodified external \texttt{certify\_distance.py} and drop-$1$ negative controls across $D \in \{8, 9, 10, 11, 12\}$.
+\item \textbf{Standalone Lean~4.36.0 certificates (\texttt{lean/QldpcCert/}):} Zero-Mathlib development containing \texttt{Core.lean} ($6$ structural theorems) and $100$ \texttt{Code\_*} modules ($d = 8: 5$, $d = 9: 15$, $d = 10: 55$, $d = 11: 19$, $d = 12: 6$), totaling $206$ kernel-checked theorems with \texttt{0 sorry}, \texttt{0 native\_decide}, and only standard axioms \texttt{[propext, Classical.choice, Quot.sound]}. For each module, Lean~4 kernel-checks stabilizer validity, full rank $r = n - k$ via RREF witness matrices, an explicit weight-$d$ logical operator $W$ with anticommuting dual $M$, and \texttt{beats\_prior}; the exhaustive MITM lower bound $d_{\min} \ge d$ remains certified by the dual compiled solvers.
 \end{enumerate}
 
 \section{CNOT / $\mathbb{F}_2$-SLP Encoder Synthesis and Open Gaps}
-For $29$ flagship stabilizer codes spanning $d \in \{8..12\}$ ($n \in [74, 253]$), $\mathbb{F}_2$ straight-line program (SLP) XOR-DAG optimization on reduced symplectic bases combined with Cleve--Gottesman Clifford encoder synthesis (\texttt{certificates/cnot\_synthesis\_summary.json}) achieves $65.18\%\text{--}69.22\%$ XOR-count savings over naive raw symplectic bases at circuit depths $8\text{--}11$, with all $29/29$ Clifford encoders cold-verified.
+For $36$ flagship stabilizer codes spanning $d \in \{8..12\}$ ($n \in [74, 253]$), $\mathbb{F}_2$ straight-line program (SLP) XOR-DAG optimization on reduced symplectic bases combined with Cleve--Gottesman Clifford encoder synthesis (\texttt{certificates/cnot\_synthesis\_summary.json}) achieves $65.18\%\text{--}69.22\%$ XOR-count savings over naive raw symplectic bases at circuit depths $8\text{--}12$, with all $36/36$ Clifford encoders cold-verified.
 
-Finally, $215$ predicted open gains with $n \le 255$ remain in Girard's tables: $37$ at $d = 10$ ($\min n = 200$), $61$ at $d = 11$ ($\min n = 173$), and $117$ at $d = 12$ ($\min n = 119$). Closing the $d = 10$ frontier requires roughly $10\text{--}12$ hours on two \texttt{T4} GPUs ($3\text{--}5$ hours on \texttt{A100}/\texttt{H100}), whereas full exhaustion at $d = 11$ and $d = 12$ exceeds single-\texttt{T4} budgets and is left for future higher-bandwidth GPU runs.
+Finally, with $d \in \{8, 9, 10\}$ now $100\%$ exhausted for $n \le 255$, $178$ predicted open gains remain in Girard's tables: $61$ at $d = 11$ ($\min n = 173$) and $117$ at $d = 12$ ($\min n = 119$). Full exhaustion at $d = 11$ and $d = 12$ exceeds single-\texttt{T4} budgets and is left for future higher-bandwidth GPU runs.
 
 \begin{thebibliography}{9}
 \bibitem{gottesman1997}
@@ -101,7 +102,7 @@ M. Grassl,
 
 \bibitem{girard2026}
 M. Girard,
-\emph{Random encoders and expurgation improve 1,873 entries of the Grassl qubit code tables},
+\emph{Improved lower bounds on the minimum distance of binary quantum stabilizer codes},
 arXiv:2611.08744, November 2026.
 
 \bibitem{marchesi2026}

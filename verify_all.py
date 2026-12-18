@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Self-contained stdlib-only cold verifier for qldpc_codes_release (164 codes + 63 Lean 4 modules)."""
+"""Self-contained stdlib-only cold verifier for qldpc_codes_release (201 codes + 100 Lean 4 modules)."""
 
 from __future__ import annotations
 
@@ -321,10 +321,10 @@ def verify_lean_modules(codes_by_id: dict[str, dict[str, Any]]) -> dict[str, Any
         raise AssertionError(f"Forbidden Lean tokens found: {forbidden_hits}")
 
     code_leans = sorted((LEAN_DIR / "QldpcCert").glob("Code_*.lean"))
-    if len(code_leans) != 63:
-        raise AssertionError(f"Expected 63 Code_*.lean modules, found {len(code_leans)}")
+    if len(code_leans) != 100:
+        raise AssertionError(f"Expected 100 Code_*.lean modules, found {len(code_leans)}")
 
-    # Verify QldpcCert.lean imports Core + all 63 Code_* modules
+    # Verify QldpcCert.lean imports Core + all 100 Code_* modules
     root_src = (LEAN_DIR / "QldpcCert.lean").read_text()
     for lf in code_leans:
         if f"import QldpcCert.{lf.stem}" not in root_src:
@@ -368,7 +368,7 @@ def verify_lean_modules(codes_by_id: dict[str, dict[str, Any]]) -> dict[str, Any
 
     ax_lines = [
         line
-        for line in (CERTS_DIR / "check_axioms_r08.txt").read_text().splitlines()
+        for line in (CERTS_DIR / "check_axioms_r09.txt").read_text().splitlines()
         if "depends on axioms:" in line or "does not depend on any axioms" in line
     ]
     for line in ax_lines:
@@ -376,7 +376,7 @@ def verify_lean_modules(codes_by_id: dict[str, dict[str, Any]]) -> dict[str, Any
         if m:
             used = {tok.strip() for tok in m.group(1).split(",") if tok.strip()}
             if not used.issubset(ALLOWED_AXIOMS):
-                raise AssertionError(f"Disallowed axioms in check_axioms_r08.txt: {line}")
+                raise AssertionError(f"Disallowed axioms in check_axioms_r09.txt: {line}")
     if len(ax_lines) != 6 + 2 * len(code_leans):
         raise AssertionError(f"Expected {6 + 2 * len(code_leans)} axiom lines, got {len(ax_lines)}")
 
@@ -392,8 +392,8 @@ def main() -> int:
     catalog = json.loads((CERTS_DIR / "catalog.json").read_text())
     records = catalog["records"]
     code_files = sorted(CODES_DIR.glob("*.json"))
-    if len(records) != 164 or len(code_files) != 164:
-        raise AssertionError(f"Expected 164 records and 164 code files, got {len(records)}, {len(code_files)}")
+    if len(records) != 201 or len(code_files) != 201:
+        raise AssertionError(f"Expected 201 records and 201 code files, got {len(records)}, {len(code_files)}")
 
     codes_by_id: dict[str, dict[str, Any]] = {}
     pts: list[tuple[int, int, int]] = []
@@ -425,13 +425,13 @@ def main() -> int:
         pts.append((n, k, d))
         by_d[d] += 1
 
-    # Pairwise non-dominance check across all 164 codes
+    # Pairwise non-dominance check across all 201 codes
     for i, (n1, k1, d1) in enumerate(pts):
         for j, (n2, k2, d2) in enumerate(pts):
             if i != j and n1 <= n2 and k1 >= k2 and d1 >= d2:
                 raise AssertionError(f"Dominance detected: {(n1, k1, d1)} dominates {(n2, k2, d2)}")
 
-    expected_by_d = {8: 42, 9: 61, 10: 30, 11: 25, 12: 6}
+    expected_by_d = {8: 42, 9: 61, 10: 67, 11: 25, 12: 6}
     if dict(sorted(by_d.items())) != expected_by_d:
         raise AssertionError(f"Unexpected by_d distribution: {dict(by_d)}")
 
@@ -440,15 +440,15 @@ def main() -> int:
 
     cnot = json.loads((CERTS_DIR / "cnot_synthesis_summary.json").read_text())
     flags = cnot["flagship_stabilizer_codes"]
-    if len(flags) != 29 or not all(f["clifford_encoder"]["cold_verified"] is True for f in flags):
+    if len(flags) != 36 or not all(f["clifford_encoder"]["cold_verified"] is True for f in flags):
         raise AssertionError("CNOT flagship summary verification failed")
     savings = [f["slp_saving_vs_raw_xors_pct"] for f in flags]
     if min(savings) < 65.0 or max(savings) > 70.0:
         raise AssertionError(f"Unexpected CNOT SLP savings range: {min(savings)}..{max(savings)}")
 
-    audit_sum = json.loads((CERTS_DIR / "audit_r08_summary.json").read_text())
-    if audit_sum.get("all_passed") is not True or audit_sum["summary"]["cumulative_unique_nondominated_records"] != 164:
-        raise AssertionError("audit_r08_summary.json invariant failed")
+    audit_sum = json.loads((CERTS_DIR / "audit_r09_summary.json").read_text())
+    if audit_sum.get("all_passed") is not True or audit_sum["summary"]["cumulative_unique_nondominated_records"] != 201:
+        raise AssertionError("audit_r09_summary.json invariant failed")
 
     report = {
         "status": "VERIFIED_ALL_PASS",

@@ -7,5 +7,6 @@ __pycache__/
 *.log
 *.out
 *.toc
-PUBLISH_HANDOFF.md
-qldpc_codes_publish_bundle.tar.gz
+PUBLISH_HANDOFF*.md
+verification_report.json
+qldpc_codes_*publish_bundle.tar.gz
