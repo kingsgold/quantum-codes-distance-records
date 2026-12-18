@@ -1,0 +1,11 @@
+lean/.lake/
+lean/build/
+lean/*.tmp
+__pycache__/
+*.pyc
+*.aux
+*.log
+*.out
+*.toc
+PUBLISH_HANDOFF.md
+qldpc_codes_publish_bundle.tar.gz
