@@ -1,0 +1,32 @@
+{
+  "metadata": {
+    "title": "Quantum Codes Distance Records (v3.0: 250 Pure F4 Stabilizer Codes D=8..12 & 26 Dual-Certified w=8 Cyclic GB qLDPC Classes)",
+    "upload_type": "software",
+    "publication_date": "2026-12-31",
+    "creators": [
+      {
+        "name": "Li, Zining",
+        "affiliation": "Independent Researcher"
+      }
+    ],
+    "description": "Version 3.0.0 upgrade consolidating 250 non-dominated finite-length pure F_4 quantum stabilizer code distance records (D=8..12, n<=256; +17 new r12 records including 12 at D=12 and 5 at D=11; raising 538 cells vs codetables.de + Girard ABC closure, 1,779 vs codetables.de ABC, and 1,681 vs codetables.de AB-only) together with 34 w=8 cyclic Generalized Bicycle qLDPC CSS code entries (26 unique dual-certified isomorphism classes including [[210,12,20]] with kd^2/n=22.8571, 7x [[150,10,16]], and 4x [[182,8,19]]; 0 dominators against 248 baseline triples). Includes pure-Python exact GF(2) verifier, 250/250 Track A and 68/68 Track B logical witnesses, sanitized baselines, and CUDA exact-distance certifier sources. Honest limitations: CPU replay verifies GF(2) validity, witnesses, non-domination, closures, and isomorphism invariants while exhaustive lower-bound re-execution requires CUDA GPUs; 6 C_105 [[210,12,20]] codes are disclosed as single-engine RREF-only (not counted among the 26 dual-certified classes), 2 preliminary [[210,8,>=20]] codes are excluded as Pareto-dominated at d_lb=20 by [[208,10,20]], and global optimality of finite-length codes remains open.",
+    "access_right": "open",
+    "license": "mit-license",
+    "keywords": [
+      "quantum error correction",
+      "quantum LDPC codes",
+      "stabilizer codes",
+      "generalized bicycle codes",
+      "distance certification",
+      "CUDA"
+    ],
+    "version": "3.0.0",
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/kingsgold/quantum-codes-distance-records",
+        "relation": "isSupplementTo",
+        "scheme": "url"
+      }
+    ]
+  }
+}

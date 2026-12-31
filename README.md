@@ -40,3 +40,7 @@ python3 -B verify_all.py
 bash lean/verify_lean.sh --sample   # Fast single-core sample check (requires Lean v4.36.0)
 bash lean/verify_lean.sh            # Full 100-module check (requires Lean v4.36.0)
 ```
+
+## Release v3.0.0
+
+Upgraded to `v3.0.0` (250 consolidated non-dominated pure F_4 stabilizer codes and 26 unique dual-certified w=8 cyclic GB qLDPC classes; see [`v3_update/README.md`](v3_update/README.md) for exact metrics and honest disclosures). All v2.0.0 files are preserved unchanged.
